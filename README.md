@@ -1,10 +1,10 @@
-# FRET.IO Maritime v2 — Review Build
+# FRET.IO Maritime v3 — Review Build
 
 A redesigned, standalone maritime page for FRET.IO. The three-page structure is preserved: the navigation still links to `air.html` and `road.html`.
 
 ## Files
 
-- `index.html` — new maritime workspace, accessible form and result display.
+- `index.html` — compact maritime workspace, accessible form and result display.
 - `maritime.css` — responsive visual design isolated from the older site.
 - `maritime.js` — input validation, editable manifest, localStorage and transparent container assessment.
 
@@ -42,3 +42,10 @@ This prototype is not a 3D packing engine. It does **not** verify door dimension
 ## Future work
 
 Extract a shared styles/JS foundation once the maritime UI and behavior are approved, then migrate air and road independently. Introduce real packing constraints, equipment selection, tariffs/rates and trade-rule services behind tested calculation modules.
+
+## V3 refinements
+- Optional packaging classification is separate from cargo name. Pallet descriptions are nominal footprint references, not automatic measured dimensions.
+- Changing dimension units updates example placeholders; enter actual values in the selected unit.
+- Missing fields are highlighted individually. Gross weight must be entered explicitly.
+- Summary weight is shown in tonnes; the manifest and internal calculations retain kg.
+- Existing browser manifest storage is retained. Older rows may show packaging unspecified.
