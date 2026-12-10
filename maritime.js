@@ -1,4 +1,4 @@
-/* FRET.IO maritime prototype v2 — plain JavaScript, no dependencies. */
+/* FRET.IO maritime prototype v5 — plain JavaScript, no dependencies. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -27,8 +27,8 @@
     catch { return []; }
   }
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
-    catch { showError('Browser storage is unavailable; changes will not survive a refresh.'); }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); $('save-status').textContent='Cargo saved on this device'; }
+    catch { $('save-status').textContent='Cargo not saved — storage unavailable'; }
   }
   function showError(text) { $('form-error').textContent = text; $('form-error').hidden = false; }
   function clearError() { document.querySelectorAll('[aria-invalid=true]').forEach(el=>{el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');}); $('form-error').hidden = true; $('form-error').textContent = ''; }
@@ -50,6 +50,7 @@
     $('empty-state').hidden = items.length > 0;
     $('manifest-wrap').hidden = items.length === 0;
     $('clear-all').hidden = items.length === 0;
+    $('open-assessment').disabled = items.length === 0;
     const body = $('manifest-body'); body.replaceChildren();
     items.forEach(item => {
       const tr = document.createElement('tr');
@@ -59,7 +60,7 @@
       cell(format(item.qty)); cell(`${format(item.length,3)} × ${format(item.width,3)} × ${format(item.height,3)}`,'dimensions');
       cell(format(item.kg*item.qty,1));
       const action = document.createElement('td'); action.className='row-actions';
-      for(const [label,handler] of [['Edit',()=>beginEdit(item.id)],['Delete',()=>deleteItem(item.id)]]) { const button=document.createElement('button');button.type='button';button.className='action-button';button.textContent=label;button.setAttribute('aria-label',`${label} ${item.name}`);button.addEventListener('click',handler); action.append(button); }
+      for(const [label,handler] of [['Edit',()=>beginEdit(item.id)],['Delete',()=>deleteItem(item.id)]]) { const button=document.createElement('button');button.type='button';button.className='action-button '+label.toLowerCase();button.textContent=label;button.setAttribute('aria-label',`${label} ${item.name}`);button.addEventListener('click',handler); action.append(button); }
       tr.append(action);body.append(tr);
     });
     renderAssessment();
@@ -74,6 +75,7 @@
   function beginEdit(id) {
     const x = items.find(item=>item.id===id); if(!x) return;
     editingId=id;
+    document.dispatchEvent(new CustomEvent('fret:edit'));
     $('item-packaging').value=packagingNames[x.packaging]?x.packaging:'unspecified';$('item-name').value=x.name;$('item-quantity').value=x.qty;
     $('item-unit').value='m';refreshExamples();$('item-length').value=x.length;$('item-width').value=x.width;$('item-height').value=x.height;
     $('item-weight').value=x.kg;$('item-stackable').checked=x.stackable;$('item-fragile').checked=x.fragile;$('item-rotate').checked=x.rotate;
@@ -121,7 +123,7 @@
     if(!$('item-weight').value.trim() || !Number.isFinite(kg)||kg<0||kg>1e9) return fieldError('item-weight','Enter gross weight in kg (0 or more, maximum 1 billion kg).');
     if(editingId){const i=items.findIndex(x=>x.id===editingId);if(i<0){endEdit();return;}items[i]=item;}
     else {if(items.length>=500){showError('Manifest limit reached (500 item lines).');return;}items.push(item);}
-    persist();endEdit();renderManifest();
+    endEdit();persist();renderManifest();$('item-name').focus();
   });
   $('item-unit').addEventListener('change',()=>{refreshExamples();clearError();});
   $('cargo-form').addEventListener('input',clearError);
