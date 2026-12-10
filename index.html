@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FRET.IO maritime cargo planning workspace — transparent estimates and cargo compatibility checks.">
+  <title>Maritime workspace · FRET.IO</title>
+  <link rel="stylesheet" href="maritime.css">
+  <script src="maritime.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="FRET.IO maritime home"><span class="brand-mark">F<span class="brand-dot">.</span></span><span><strong>FRET.IO</strong><small>FREIGHT INTELLIGENCE</small></span></a>
+      <div class="topbar-right"><span class="environment"><span class="status-dot"></span> EARLY ACCESS</span><span class="topbar-divider"></span><span class="topbar-note">Cargo planning workspace</span></div>
+    </header>
+    <nav class="mode-tabs" aria-label="Freight mode">
+      <a href="index.html" class="mode-tab active" aria-current="page"><span aria-hidden="true">◈</span> Maritime <span class="mode-tag">SEA</span></a>
+      <a href="air.html" class="mode-tab"><span aria-hidden="true">✈</span> Air <span class="mode-tag">AIR</span></a>
+      <a href="road.html" class="mode-tab"><span aria-hidden="true">▤</span> Road <span class="mode-tag">LAND</span></a>
+    </nav>
+
+    <main>
+      <div class="page-intro"><div><div class="eyebrow"><span class="mini-line"></span> WORKSPACE / 01 — MARITIME</div><h1>Every shipment,<br><em>better understood.</em></h1><p>From cargo data to defensible container estimates. Understand the numbers, the constraints, and what still needs to be verified.</p></div><div class="intro-aside"><span class="intro-aside-symbol">↗</span><div>YOUR SHIPMENT<br><strong>PRELIMINARY ASSESSMENT</strong></div></div></div>
+      <div class="stepper" aria-label="Workflow"><div><b>01</b> Define cargo</div><span></span><div><b>02</b> Review shipment</div><span></span><div><b>03</b> Assess containers</div></div>
+      <section class="metrics" aria-label="Shipment summary"><div class="metric"><div class="metric-label">CARGO UNITS <span>01</span></div><div class="metric-number" id="metric-units">0</div><div class="metric-foot">Individual handling units</div></div><div class="metric"><div class="metric-label">TOTAL VOLUME <span>02</span></div><div class="metric-number"><span id="metric-volume">0.000</span> <i>m³</i></div><div class="metric-foot">Sum of item bounding volumes</div></div><div class="metric"><div class="metric-label">GROSS WEIGHT <span>03</span></div><div class="metric-number"><span id="metric-weight">0</span> <i>kg</i></div><div class="metric-foot">As entered, including packaging</div></div></section>
+
+      <div class="workspace-grid">
+        <div class="left-column">
+          <section class="card" aria-labelledby="cargo-form-heading">
+            <div class="card-head"><div><div class="section-code">01 / CARGO MANIFEST</div><h2 id="cargo-form-heading">Add handling units</h2><p>Describe a box, crate, pallet, or other load unit.</p></div><div class="card-icon">＋</div></div>
+            <form id="cargo-form" novalidate>
+              <div class="field-row"><label class="field wide">Item description<input id="item-name" type="text" maxlength="100" required placeholder="e.g. Machinery crates" autocomplete="off"></label><label class="field">Quantity<input id="item-quantity" type="number" min="1" max="100000" step="1" required value="1"></label></div>
+              <div class="subsection-heading">DIMENSIONS <span>EXTERNAL SIZE PER UNIT</span></div>
+              <div class="field-row four"><label class="field">Length<input id="item-length" type="number" min="0.001" step="any" inputmode="decimal" placeholder="1.20" required></label><label class="field">Width<input id="item-width" type="number" min="0.001" step="any" inputmode="decimal" placeholder="0.80" required></label><label class="field">Height<input id="item-height" type="number" min="0.001" step="any" inputmode="decimal" placeholder="1.00" required></label><label class="field">Unit<select id="item-unit" aria-label="Dimension unit"><option value="m">metres (m)</option><option value="cm">centimetres (cm)</option><option value="mm">millimetres (mm)</option></select></label></div>
+              <div class="field-row"><label class="field">Gross weight per unit <span class="help">kg</span><input id="item-weight" type="number" min="0" step="any" inputmode="decimal" placeholder="240" required></label><div class="field field-info"><span class="field-info-icon">ⓘ</span><span>Include packaging and pallets in dimensions and gross weight. No automatic unit guessing.</span></div></div>
+              <div class="subsection-heading">HANDLING <span>RECORDED FOR ASSESSMENT</span></div>
+              <div class="check-grid"><label class="check"><input id="item-stackable" type="checkbox"><span><strong>Stackable</strong><small>May accept a load above</small></span></label><label class="check"><input id="item-fragile" type="checkbox"><span><strong>Fragile</strong><small>Requires careful handling</small></span></label><label class="check"><input id="item-rotate" type="checkbox" checked><span><strong>Turn on floor</strong><small>90° horizontal rotation allowed</small></span></label></div>
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+              <div class="form-actions"><button class="btn btn-primary" type="submit" id="save-item">Add to manifest <span aria-hidden="true">↗</span></button><button class="btn btn-ghost" type="button" id="cancel-edit" hidden>Cancel editing</button></div>
+            </form>
+          </section>
+          <section class="card manifest" aria-labelledby="manifest-heading"><div class="card-head compact"><div><div class="section-code">02 / SHIPMENT CONTENTS</div><h2 id="manifest-heading">Cargo manifest <span id="line-count" class="count-pill">0 lines</span></h2></div><button id="clear-all" class="text-button" type="button" hidden>Clear manifest</button></div><div id="empty-state" class="empty-state"><div class="empty-glyph">▦</div><strong>Nothing on the manifest yet</strong><p>Add your first handling unit to start building a shipment assessment.</p></div><div class="table-scroll" id="manifest-wrap" hidden><table><thead><tr><th>HANDLING UNIT</th><th>QTY</th><th>SIZE (m)</th><th>GROSS KG</th><th></th></tr></thead><tbody id="manifest-body"></tbody></table></div></section>
+        </div>
+        <aside class="right-column"><section class="card assessment" aria-labelledby="assess-heading"><div class="card-head compact"><div><div class="section-code">03 / CAPACITY ESTIMATE</div><h2 id="assess-heading">Container assessment</h2></div><div class="circle-icon">◉</div></div><label class="field">Container specification<select id="container-select"><option value="20">20′ dry container</option><option value="40">40′ dry container</option><option value="40HC">40′ high cube container</option></select></label><div class="container-figure" aria-hidden="true"><svg viewBox="0 0 320 148" role="presentation"><path d="M22 48L222 48L294 23L94 23Z" fill="#dce9ef" stroke="#638596"/><path d="M22 48H222V125H22Z" fill="#e6eff3" stroke="#638596"/><path d="M222 48L294 23V101L222 125Z" fill="#a9c4d1" stroke="#638596"/>
+                <g stroke="#9db7c3" stroke-width="1"><path d="M39 50v73M58 50v73M77 50v73M96 50v73M115 50v73M134 50v73M153 50v73M172 50v73M191 50v73M210 50v73"/></g><path d="M43 92h67v29H43Z" fill="#c7a06b" stroke="#99713f"/><path d="M43 92l20-9h67l-20 9Z" fill="#e1ba84" stroke="#99713f"/><path d="M110 92l20-9v29l-20 9Z" fill="#ad804c" stroke="#99713f"/><path d="M146 77h46v43h-46Z" fill="#739e98" stroke="#36746b"/><path d="M146 77l18-9h46l-18 9Z" fill="#a3c4be" stroke="#36746b"/><path d="M192 77l18-9v43l-18 9Z" fill="#4b807a" stroke="#36746b"/></svg><div>SCHEMATIC / NOT A PACKING PLAN</div></div><div class="spec-strip"><div><small>INTERNAL LENGTH</small><strong id="spec-length">5.90 m</strong></div><div><small>INTERNAL WIDTH</small><strong id="spec-width">2.35 m</strong></div><div><small>INTERNAL HEIGHT</small><strong id="spec-height">2.39 m</strong></div></div><div id="assessment-empty" class="assessment-empty">Add cargo to see a preliminary capacity estimate and unit-by-unit compatibility warnings.</div><div id="assessment-results" hidden><div class="result-title"><div><div class="section-code">CAPACITY ONLY</div><strong id="result-estimate">—</strong><small>minimum by aggregate volume / weight</small></div><span class="assessment-tag">ESTIMATE</span></div><div class="progress-section"><div class="progress-label"><span>Volume equivalent / container</span><strong id="vol-pct">—</strong></div><div class="progress-track"><div id="vol-bar" class="progress-fill"></div></div><div class="progress-label"><span>Weight equivalent / container</span><strong id="weight-pct">—</strong></div><div class="progress-track"><div id="weight-bar" class="progress-fill weight-fill"></div></div></div><div class="result-detail" id="assessment-detail"></div><div class="notices" id="assessment-notices" aria-live="polite"></div></div><div class="disclaimer"><span>ⓘ</span><p><strong>Assessment, not loading approval.</strong> This tool does not validate door clearance, 3D packing, floor strength, load distribution, or carrier equipment specifications. Confirm dimensions and payload with your provider.</p></div></section><div class="footnote">FRET.IO <span>·</span> ENGINEERED FOR CLARITY <span>·</span> V2 PREVIEW</div></aside>
+      </div>
+    </main>
+    <footer class="site-footer"><span>© FRET.IO — Freight planning, thoughtfully engineered.</span><span>Preliminary estimates · Not a transport booking</span></footer>
+  </div>
+</body>
+</html>
