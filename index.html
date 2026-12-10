@@ -1,74 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FRET.IO — Freight Studio</title>
+<title>FRET.IO — Fret maritime</title>
 <link rel="stylesheet" href="maritime.css">
 <script src="maritime.js" defer></script><script src="interface.js" defer></script>
 </head>
-<body>
+<body data-mode="maritime">
 <dialog id="intro" class="splash" aria-labelledby="splash-brand">
-    <div class="splash-line" aria-hidden="true"></div>
+    <div class="splash-line" aria-hidden="true" hidden></div>
     <div class="splash-center">
       <div class="splash-wordmark" id="splash-brand">fret.io</div>
-      <p>International freight planning, made simple.</p>
+      <p lang="en">Your international freight planning made simple</p>
     </div>
-    <button class="splash-skip" id="skip-intro" type="button">Skip intro →</button>
+    <button class="splash-skip" id="skip-intro" type="button">Passer l’introduction →</button>
   </dialog>
 
 <div class="studio">
   <header class="masthead">
-    <a class="wordmark" href="index.html" aria-label="FRET.IO home">fret<span>.io</span></a>
-    <nav class="modes" aria-label="Transport mode">
-      <a href="index.html" aria-current="page">Maritime</a><a href="air.html">Air</a><a href="road.html">Road</a>
+    <a class="wordmark" href="index.html" aria-label="Accueil FRET.IO">fret<span>.io</span></a>
+    <nav class="modes" aria-label="Mode de transport">
+      <a href="index.html" aria-current="page">Maritime</a><a href="air.html">Aérien</a><a href="road.html">Routier</a>
     </nav>
-    <div class="header-actions"><button type="button" class="quiet" id="print-plan">Print / PDF</button><span class="version">V5</span></div>
+    <div class="header-actions"><button type="button" class="quiet" id="print-plan">Imprimer / PDF</button><span class="version">V6</span></div>
   </header>
   <main>
-    <div class="work-head"><div><p class="eyebrow"><span class="live-dot"></span> FREIGHT STUDIO / MARITIME</p><h1>Shipment workspace<span>.</span></h1></div>
-      <details class="route"><summary>Route <span>optional</span></summary><div class="route-fields"><label class="field">Origin<input id="origin" placeholder="City or port" maxlength="80"></label><label class="field">Destination<input id="destination-port" placeholder="City or port" maxlength="80"></label><small>For this report only; no route or rate lookup.</small></div></details>
+    <div class="work-head"><div><p class="eyebrow"><span class="live-dot"></span> PLANIFICATION / MARITIME</p><h1>Planifier une expédition<span>.</span></h1></div>
+      <details class="route"><summary>Trajet <span>facultatif</span></summary><div class="route-fields"><label class="field">Départ<input id="origin" placeholder="Ville ou port" maxlength="80"></label><label class="field">Destination<input id="destination-port" placeholder="Ville ou port" maxlength="80"></label><small>Pour le rapport uniquement, sans recherche d’itinéraire ni de tarif.</small></div></details>
     </div>
     <div class="workbench">
-      <aside class="journey" aria-label="Planning stages">
-        <p class="journey-title">YOUR WORKFLOW</p>
-        <button class="stage-link" data-stage="cargo" aria-current="step"><span>01</span><strong>Define cargo</strong><i>→</i></button>
-        <button class="stage-link" data-stage="manifest"><span>02</span><strong>Review manifest</strong><i>→</i></button>
-        <button class="stage-link" data-stage="estimate"><span>03</span><strong>Assess equipment</strong><i>→</i></button>
-        <div class="journey-foot"><span class="live-dot"></span><span id="save-status" role="status">Ready</span></div>
-        <details class="shortcut-help"><summary>Keyboard shortcuts</summary><p><kbd>Alt</kbd> + <kbd>N</kbd> Add cargo<br><kbd>Alt</kbd> + <kbd>R</kbd> Review<br><kbd>Alt</kbd> + <kbd>E</kbd> Estimate</p></details>
+      <aside class="journey" aria-label="Étapes de planification">
+        <p class="journey-title">VOTRE EXPÉDITION</p>
+        <button class="stage-link" data-stage="cargo" aria-current="step"><span>01</span><strong>Saisir les marchandises</strong><i>→</i></button>
+        <button class="stage-link" data-stage="manifest"><span>02</span><strong>Voir le récapitulatif</strong><i>→</i></button>
+        <button class="stage-link" data-stage="estimate"><span>03</span><strong>Estimer les conteneurs</strong><i>→</i></button>
+        <div class="journey-foot"><span class="live-dot"></span><span id="save-status" role="status">Prêt</span></div>
+        <details class="shortcut-help"><summary>Raccourcis clavier</summary><p><kbd>Alt</kbd> + <kbd>N</kbd> Ajouter<br><kbd>Alt</kbd> + <kbd>R</kbd> Récapitulatif<br><kbd>Alt</kbd> + <kbd>E</kbd> Estimation</p></details>
       </aside>
       <div class="working-area">
         <section class="stage" id="stage-cargo" aria-labelledby="cargo-form-heading">
-          <div class="stage-heading"><div><span class="stage-index">01 / CARGO</span><h2 id="cargo-form-heading">What are you shipping?</h2></div><span class="stage-mark" aria-hidden="true">01</span></div>
+          <div class="stage-heading"><div><span class="stage-index">01 / MARCHANDISES</span><h2 id="cargo-form-heading">Qu’expédiez-vous ?</h2></div><span class="stage-mark" aria-hidden="true">01</span></div>
           <form id="cargo-form" novalidate>
-              <div class="field-row identity-row"><label class="field wide">Cargo name<input id="item-name" type="text" maxlength="100" required placeholder="e.g. Machinery" autocomplete="off"></label>
-              <label class="field packaging">Packaging<select id="item-packaging"><option value="unspecified">Select packaging (optional)</option><option value="loose">Loose cargo / boxes</option><option value="euro">Loaded Euro pallet (120 × 80 cm)</option><option value="iso">Loaded ISO pallet (120 × 100 cm)</option><option value="other">Other pallet / crate</option></select></label><label class="field">Quantity<input id="item-quantity" type="number" min="1" max="100000" step="1" required value="1"></label></div><div class="subsection-heading">Dimensions per unit</div>
-              <div class="field-row measures-row"><label class="field">Length<input id="item-length" type="number" min="0.001" step="any" inputmode="decimal" placeholder="1.20" required></label><label class="field">Width<input id="item-width" type="number" min="0.001" step="any" inputmode="decimal" placeholder="0.80" required></label><label class="field">Height<input id="item-height" type="number" min="0.001" step="any" inputmode="decimal" placeholder="1.00" required></label><label class="field">Unit<select id="item-unit" aria-label="Dimension unit"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option></select></label><label class="field">Gross weight per unit (kg)<input id="item-weight" type="number" min="0" step="any" inputmode="decimal" placeholder="240" required></label></div><p class="measure-note">Include packaging in dimensions and gross weight.</p>
+              <div class="field-row identity-row"><label class="field wide">Désignation<input id="item-name" type="text" maxlength="100" required placeholder="Ex. : pièces mécaniques" autocomplete="off"></label>
+              <label class="field packaging">Conditionnement<select id="item-packaging"><option value="unspecified">Choisir (facultatif)</option><option value="loose">Colis non palettisés</option><option value="euro">Palette Europe chargée (120 × 80 cm)</option><option value="iso">Palette chargée (120 × 100 cm)</option><option value="other">Autre palette / caisse</option></select></label><label class="field">Quantité<input id="item-quantity" type="number" min="1" max="100000" step="1" required value="1"></label></div><div class="subsection-heading">Dimensions par unité</div>
+              <div class="field-row measures-row"><label class="field">Longueur<input id="item-length" type="number" min="0.001" step="any" inputmode="decimal" placeholder="1.20" required></label><label class="field">Largeur<input id="item-width" type="number" min="0.001" step="any" inputmode="decimal" placeholder="0.80" required></label><label class="field">Hauteur<input id="item-height" type="number" min="0.001" step="any" inputmode="decimal" placeholder="1.00" required></label><label class="field">Unité<select id="item-unit" aria-label="Unité de mesure"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option></select></label><label class="field">Poids brut unitaire (kg)<input id="item-weight" type="number" min="0" step="any" inputmode="decimal" placeholder="240" required></label></div><p class="measure-note">Dimensions et poids brut : emballage et palette compris.</p>
               
-              <div class="handling-row"><div class="check-grid"><label class="check"><input id="item-stackable" type="checkbox"><span><strong>Stackable</strong></span></label><label class="check"><input id="item-fragile" type="checkbox"><span><strong>Fragile</strong></span></label><label class="check"><input id="item-rotate" type="checkbox" checked><span><strong>Rotate on floor</strong></span></label></div>
+              <div class="handling-row"><div class="check-grid"><label class="check"><input id="item-stackable" type="checkbox"><span><strong>Gerbable</strong></span></label><label class="check"><input id="item-fragile" type="checkbox"><span><strong>Fragile</strong></span></label><label class="check"><input id="item-rotate" type="checkbox" checked><span><strong>Rotation à plat autorisée</strong></span></label></div>
               
-              <div class="form-actions"><button class="btn btn-primary" type="submit" id="save-item">Add cargo <span aria-hidden="true">↗</span></button><button class="btn btn-ghost" type="button" id="cancel-edit" hidden>Cancel editing</button></div></div><p id="form-error" class="form-error" role="alert" hidden></p>
+              <div class="form-actions"><button class="btn btn-primary" type="submit" id="save-item">Ajouter <span aria-hidden="true">↗</span></button><button class="btn btn-ghost" type="button" id="cancel-edit" hidden>Annuler la modification</button></div></div><p id="form-error" class="form-error" role="alert" hidden></p>
             </form>
-          <div class="stage-bottom"><details class="context"><summary>How to measure cargo</summary><p>Measure the outside of each shipped unit, including its packaging. Gross weight includes packaging. Rotation means turning 90° on the floor, not tipping the cargo. Stackable is a handling flag, not proof of load-bearing strength.</p></details><button class="btn btn-ghost" type="button" data-stage="manifest">Review manifest →</button></div>
+          <div class="stage-bottom"><details class="context"><summary>Comment mesurer les colis ?</summary><p>Mesurez les dimensions hors tout de chaque unité, emballage compris. Le poids brut inclut le conditionnement. La rotation s’effectue à 90° à plat, sans basculement. Le gerbage doit être confirmé selon la résistance des colis.</p></details><button class="btn btn-ghost" type="button" data-stage="manifest">Voir le récapitulatif →</button></div>
         </section>
         <section class="stage manifest" id="stage-manifest" aria-labelledby="manifest-heading" hidden>
-          <div class="stage-heading"><div><span class="stage-index">02 / MANIFEST</span><h2 id="manifest-heading">Review your cargo <span id="line-count" class="count-pill">0 lines</span></h2></div><button id="clear-all" type="button" class="text-button" hidden>Clear all</button></div>
-          <div id="empty-state" class="empty-state"><strong>No cargo yet.</strong><p>Add a cargo line to get started.</p></div>
-          <div class="table-scroll" id="manifest-wrap" hidden><table><thead><tr><th>HANDLING UNIT</th><th>QTY</th><th>SIZE (m)</th><th>GROSS WEIGHT (kg)</th><th>Actions</th></tr></thead><tbody id="manifest-body"></tbody></table></div>
-          <div class="stage-bottom"><button class="btn btn-ghost" type="button" data-stage="cargo">← Add more cargo</button><button class="btn btn-primary" type="button" id="open-assessment" disabled>Assess equipment →</button></div>
+          <div class="stage-heading"><div><span class="stage-index">02 / RÉCAPITULATIF</span><h2 id="manifest-heading">Récapitulatif des marchandises <span id="line-count" class="count-pill">0 ligne</span></h2></div><button id="clear-all" type="button" class="text-button" hidden>Tout supprimer</button></div>
+          <div id="empty-state" class="empty-state"><strong>Aucune marchandise saisie.</strong><p>Ajoutez votre première ligne.</p></div>
+          <div class="table-scroll" id="manifest-wrap" hidden><table><thead><tr><th>MARCHANDISE</th><th>QTÉ</th><th>DIMENSIONS (m)</th><th>POIDS BRUT TOTAL (kg)</th><th>Actions</th></tr></thead><tbody id="manifest-body"></tbody></table></div>
+          <div class="stage-bottom"><button class="btn btn-ghost" type="button" data-stage="cargo">← Ajouter des marchandises</button><button class="btn btn-primary" type="button" id="open-assessment" disabled>Estimer les conteneurs →</button></div>
         </section>
         <section class="stage assessment" id="stage-estimate" aria-labelledby="assess-heading" hidden>
-          <div class="stage-heading"><div><span class="stage-index">03 / EQUIPMENT</span><h2 id="assess-heading">Container estimate</h2></div><span class="stage-mark" aria-hidden="true">03</span></div>
-          <div class="estimate-layout"><div class="equipment"><label class="field">Container type<select id="container-select"><option value="20">20′ dry container</option><option value="40">40′ dry container</option><option value="40HC">40′ high cube container</option></select></label><div class="spec-strip"><div><small>INTERNAL LENGTH</small><strong id="spec-length">5.90 m</strong></div><div><small>INTERNAL WIDTH</small><strong id="spec-width">2.35 m</strong></div><div><small>INTERNAL HEIGHT</small><strong id="spec-height">2.39 m</strong></div></div></div><div class="estimate-output"><div id="assessment-empty" class="assessment-empty">Add cargo to see an estimate.</div><div id="assessment-results" hidden><div class="result-title"><div><strong id="result-estimate">—</strong><small>Theoretical minimum by volume / payload</small></div><span class="assessment-tag">ESTIMATE</span></div><div class="progress-section"><div class="progress-label"><span>Average volume share</span><strong id="vol-pct">—</strong></div><div class="progress-track"><div id="vol-bar" class="progress-fill"></div></div><div class="progress-label"><span>Average payload share</span><strong id="weight-pct">—</strong></div><div class="progress-track"><div id="weight-bar" class="progress-fill weight-fill"></div></div></div><div class="result-detail" id="assessment-detail"></div><div class="notices" id="assessment-notices" aria-live="polite"></div></div><div class="disclaimer"><span>ⓘ</span><p><strong>Assessment, not loading approval.</strong> Packing, door clearance and load safety are not verified. Confirm equipment with your carrier.</p></div></div></div>
-          <div class="stage-bottom"><button class="btn btn-ghost" type="button" data-stage="manifest">← Review cargo</button><button type="button" class="btn btn-primary print-extra">Print report →</button></div>
+          <div class="stage-heading"><div><span class="stage-index">03 / ESTIMATION</span><h2 id="assess-heading">Estimation des conteneurs</h2></div><span class="stage-mark" aria-hidden="true">03</span></div>
+          <div class="estimate-layout"><div class="equipment"><label class="field">Type de conteneur<select id="container-select"><option value="20">Conteneur dry 20 pieds</option><option value="40">Conteneur dry 40 pieds</option><option value="40HC">Conteneur High Cube 40 pieds</option></select></label><div class="spec-strip"><div><small>LONGUEUR INTÉRIEURE</small><strong id="spec-length">5.90 m</strong></div><div><small>LARGEUR INTÉRIEURE</small><strong id="spec-width">2.35 m</strong></div><div><small>HAUTEUR INTÉRIEURE</small><strong id="spec-height">2.39 m</strong></div></div></div><div class="estimate-output"><div id="assessment-empty" class="assessment-empty">Ajoutez des marchandises pour obtenir une estimation.</div><div id="assessment-results" hidden><div class="result-title"><div><strong id="result-estimate">—</strong><small>Minimum théorique selon le volume et la charge utile</small></div><span class="assessment-tag">ESTIMATION</span></div><div class="progress-section"><div class="progress-label"><span>Taux de volume moyen théorique</span><strong id="vol-pct">—</strong></div><div class="progress-track"><div id="vol-bar" class="progress-fill"></div></div><div class="progress-label"><span>Taux de charge utile moyen théorique</span><strong id="weight-pct">—</strong></div><div class="progress-track"><div id="weight-bar" class="progress-fill weight-fill"></div></div></div><div class="result-detail" id="assessment-detail"></div><div class="notices" id="assessment-notices" aria-live="polite"></div></div><div class="disclaimer"><span>ⓘ</span><p><strong>Estimation, pas une validation du chargement.</strong> Le plan de chargement, le passage des portes et la sécurité ne sont pas vérifiés. Confirmez les caractéristiques auprès du transporteur.</p></div></div></div>
+          <div class="stage-bottom"><button class="btn btn-ghost" type="button" data-stage="manifest">← Récapitulatif</button><button type="button" class="btn btn-primary print-extra">Imprimer le rapport →</button></div>
         </section>
-        <section class="summary-strip" aria-label="Live shipment totals">
-          <div class="summary-label">SHIPMENT<span>Live totals</span></div><section class="metrics" aria-label="Shipment summary"><div class="metric"><div class="metric-label">CARGO UNITS </div><div class="metric-number" id="metric-units">0</div></div><div class="metric"><div class="metric-label">TOTAL VOLUME </div><div class="metric-number"><span id="metric-volume">0.000</span> <i>m³</i></div></div><div class="metric"><div class="metric-label">GROSS WEIGHT </div><div class="metric-number"><span id="metric-weight">0</span> <i>t</i></div></div></section>
+        <section class="summary-strip" aria-label="Totaux de l’expédition en temps réel">
+          <div class="summary-label">EXPÉDITION<span>Totaux en direct</span></div><section class="metrics" aria-label="Totaux de l’expédition"><div class="metric"><div class="metric-label">UNITÉS </div><div class="metric-number" id="metric-units">0</div></div><div class="metric"><div class="metric-label">VOLUME TOTAL </div><div class="metric-number"><span id="metric-volume">0,000</span> <i>m³</i></div></div><div class="metric"><div class="metric-label">POIDS BRUT </div><div class="metric-number"><span id="metric-weight">0</span> <i>t</i></div></div></section>
         </section>
-        <p class="print-only">Preliminary shipment report — not a quotation or loading approval.</p>
+        <p class="print-only">Rapport préliminaire — ni devis ni validation du chargement.</p>
       </div>
     </div>
-    <footer>FRET.IO <span>Planning, not booking.</span></footer>
+    <footer>FRET.IO <span>Outil de planification, sans réservation.</span></footer>
   </main>
 </div>
 </body></html>

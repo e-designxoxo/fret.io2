@@ -27,7 +27,7 @@
   document.querySelector('.print-extra').addEventListener('click',print);
   window.addEventListener('beforeprint',()=> {
     const origin=document.getElementById('origin').value.trim(), destination=document.getElementById('destination-port').value.trim();
-    document.querySelector('.print-only').textContent='Preliminary shipment report — not a quotation or loading approval.'+(origin||destination?' Route: '+(origin||'Not entered')+' → '+(destination||'Not entered')+'.':'');
+    document.querySelector('.print-only').textContent='Rapport préliminaire — ni devis ni validation du chargement.'+(origin||destination?' Trajet : '+(origin||'Non renseigné')+' → '+(destination||'Non renseigné')+'.':'');
   });
   const intro = document.getElementById('intro');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
